@@ -39,7 +39,7 @@ The image is built automatically by GitHub Actions and published to
    | --- | --- | --- |
    | `APP_PASSWORD` | yes | Password for the login page. Use a long one. |
    | `HENRIK_API_KEY` | yes | Your HenrikDev key. |
-   | `AIMABLE_PORT` | no | Host port (default `8080`). |
+   | `AIMABLE_PORT` | no | Port on your server (default `8080`). Set it if 8080 is already used, e.g. `8090`. |
    | `TRUST_PROXY` | no | `true` if a reverse proxy sits in front (uses `X-Forwarded-For` for login rate limiting). |
    | `COOKIE_SECURE` | no | `auto` (default), `true` or `false`. |
    | `SESSION_DAYS` | no | How long a login lasts (default `30`). |
