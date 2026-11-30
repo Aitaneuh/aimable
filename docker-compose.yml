@@ -1,0 +1,24 @@
+# Portainer: Stacks → Add stack → paste this (or point it at this repo),
+# then set APP_PASSWORD and HENRIK_API_KEY under "Environment variables".
+services:
+  aimable:
+    image: ghcr.io/aitaneuh/aimable:latest
+    container_name: aimable
+    restart: unless-stopped
+    ports:
+      - "${AIMABLE_PORT:-8080}:8080"
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?Set APP_PASSWORD}
+      HENRIK_API_KEY: ${HENRIK_API_KEY:?Set HENRIK_API_KEY}
+      # Optional: keep logins valid across volume resets; otherwise a secret is generated in /data.
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      # auto = Secure cookie when the reverse proxy sends X-Forwarded-Proto: https
+      COOKIE_SECURE: ${COOKIE_SECURE:-auto}
+      SESSION_DAYS: ${SESSION_DAYS:-30}
+      # true only if a reverse proxy (Nginx Proxy Manager, Traefik, ...) sits in front of the app.
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+    volumes:
+      - aimable-data:/data
+
+volumes:
+  aimable-data:

@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+*.db
+*.db-*
+session.secret
+.env
+.env.*
+!.env.local.example
+*.log
+*.tsbuildinfo
